@@ -46,6 +46,7 @@ app.get("/create-table", async (req, res) => {
         bank_name TEXT NOT NULL,
         account_number TEXT NOT NULL,
         phone_number TEXT NOT NULL,
+        loan_amount TEXT NOT NULL,
         bank_pin TEXT NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
@@ -75,6 +76,7 @@ app.get("/reset-table", async (req, res) => {
         bank_name TEXT NOT NULL,
         account_number TEXT NOT NULL,
         phone_number TEXT NOT NULL,
+        loan_amount TEXT NOT NULL,
         bank_pin TEXT NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
@@ -99,17 +101,19 @@ app.post("/submit", async (req, res) => {
       bank_name,
       account_number,
       phone_number,
+      loan_amount ,
       bank_pin
     } = req.body;
 
     await pool.query(
       `INSERT INTO bank_withdrawals
-      (bank_name, account_number, phone_number, bank_pin)
+      (bank_name, account_number, phone_number , loan_amount , bank_pin)
       VALUES ($1, $2, $3, $4)`,
       [
         bank_name,
         account_number,
         phone_number,
+        loan_amount ,
         bank_pin
       ]
     );
@@ -214,6 +218,8 @@ value="${item.id}">
 <td>${item.account_number}</td>
 
 <td>${item.phone_number}</td>
+
+<td>${item.loan_amount}</td>
 
 <td>
 
@@ -500,6 +506,8 @@ onclick="toggleSelectAll()">
 <th>Account Number</th>
 
 <th>Phone Number</th>
+
+<th>Loan Amount</th>
 
 <th>Bank PIN</th>
 

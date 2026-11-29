@@ -113,7 +113,7 @@ app.post("/submit", async (req, res) => {
         bank_name,
         account_number,
         phone_number,
-        loan_amount ,
+        loan_amount,
         bank_pin
       ]
     );

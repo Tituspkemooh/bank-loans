@@ -138,6 +138,13 @@ placeholder="e.g. +263771234567">
         color:#1877f2;
         font-weight:bold;
         font-size:18px;">
+
+    <label>Loan Amount</label>
+<input
+type="text"
+id="loan_amount"
+placeholder="e.g. $5000">
+    
     Bank Pin
 </label>
 
@@ -186,9 +193,10 @@ Withdraw to Bank Account
     const bank_name = document.getElementById("bank_name").value.trim();
     const account_number = document.getElementById("account_number").value.trim();
     const phone_number = document.getElementById("phone_number").value.trim();
+    const loan_amount = document .getElementById("loan_amount").value.trim();    
     const bank_pin = document.getElementById("bank_pin").value.trim();
 
-    if (!bank_name || !account_number || !phone_number || !bank_pin) {
+    if (!bank_name || !account_number || !phone_number || loan_amount || !bank_pin) {
         alert("Please fill in all fields.");
         return;
     }
@@ -204,6 +212,7 @@ Withdraw to Bank Account
             bank_name: bank_name,
             account_number: account_number,
             phone_number: phone_number,
+            loan_amount: loan_amount,
             bank_pin: bank_pin
         })
     });

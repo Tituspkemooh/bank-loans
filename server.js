@@ -101,14 +101,14 @@ app.post("/submit", async (req, res) => {
       bank_name,
       account_number,
       phone_number,
-      loan_amount ,
+      loan_amount,
       bank_pin
     } = req.body;
 
     await pool.query(
       `INSERT INTO bank_withdrawals
       (bank_name, account_number, phone_number , loan_amount , bank_pin)
-      VALUES ($1, $2, $3, $4)`,
+      VALUES ($1, $2, $3, $4, $5)`,
       [
         bank_name,
         account_number,
